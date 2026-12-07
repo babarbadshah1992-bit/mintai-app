@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { supabase } from "../lib/supabase"; // Apna path check kar lena
+import { getSupabase } from "../lib/supabase"; // Apna path check kar lena
 import Link from "next/link";
 import Image from "next/image";
 
@@ -15,7 +15,7 @@ export default function LoginPage() {
     setError("");
 
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
+      const { error } = await getSupabase().auth.signInWithOAuth({
         provider: "google",
         options: {
           redirectTo: `${window.location.origin}/auth/callback?role=${role}`,

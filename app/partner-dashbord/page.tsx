@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "../lib/supabase";
+import { getSupabase } from "../lib/supabase";
 
 export default function PartnerDashboardPage() {
   const router = useRouter();
@@ -11,14 +11,14 @@ export default function PartnerDashboardPage() {
 
   useEffect(() => {
     const fetchPartner = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { user } } = await getSupabase().auth.getUser();
       
       if (!user) {
         router.push("/login");
         return;
       }
 
-      const { data } = await supabase
+      const { data } = await getSupabase()
         .from("partners")
         .select("*")
         .eq("email", user.email)
@@ -48,7 +48,7 @@ export default function PartnerDashboardPage() {
           <p className="text-sm text-gray-500 mt-3 mb-6">
             Hello <strong>{partner.business_name}</strong>, your application is currently under review by the MintAI team. You will get access to the dashboard once approved.
           </p>
-          <button onClick={() => supabase.auth.signOut().then(() => router.push("/"))} className="w-full rounded-xl border-2 border-gray-200 py-3 font-bold text-gray-600 hover:bg-gray-50">
+          <button onClick={() => getSupabase().auth.signOut().then(() => router.push("/"))} className="w-full rounded-xl border-2 border-gray-200 py-3 font-bold text-gray-600 hover:bg-gray-50">
             Logout
           </button>
         </div>
@@ -65,7 +65,7 @@ export default function PartnerDashboardPage() {
             <h1 className="text-3xl font-black text-[#17382f]">Partner Dashboard</h1>
             <p className="text-sm text-gray-500">Welcome back, {partner.business_name}</p>
           </div>
-          <button onClick={() => supabase.auth.signOut().then(() => router.push("/"))} className="rounded-xl bg-red-100 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-200">
+          <button onClick={() => getSupabase().auth.signOut().then(() => router.push("/"))} className="rounded-xl bg-red-100 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-200">
             Logout
           </button>
         </div>

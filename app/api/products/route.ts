@@ -1,10 +1,10 @@
 
 import { NextResponse } from "next/server";
-import { supabase } from "@/app/lib/supabase";
+import { getSupabase } from "@/app/lib/supabase";
 
 export async function GET() {
   try {
-    const { data, error } = await supabase
+    const { data, error } = await getSupabase ()
       .from("products")
       .select("*")
       .order("id", { ascending: true });

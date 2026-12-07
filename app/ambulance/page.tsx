@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { supabase } from "../lib/supabase";
+import { getSupabase } from "../lib/supabase";
 
 export default function AmbulancePage() {
   const [form, setForm] = useState({
@@ -174,7 +174,7 @@ export default function AmbulancePage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full rounded-xl bg-[#087f70] px-6 py-4 font-bold !text-white transition hover:bg-[#066b5e] disabled:opacity-70"
+                  className="w-full rounded-xl bg-[#087f70] px-6 py-4 font-bold text-white transition hover:bg-[#066b5e] disabled:opacity-70"
                 >
                   {isSubmitting ? "Submitting..." : "Submit Booking Request →"}
                 </button>

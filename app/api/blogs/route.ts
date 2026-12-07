@@ -1,6 +1,6 @@
 
 import { NextResponse } from "next/server";
-import { supabase } from "@/app/lib/supabase";
+import { getSupabase } from "@/app/lib/supabase";
 
 // Extract the first image URL from blog HTML content
 function getFirstImage(content: string | null): string | null {
@@ -15,7 +15,7 @@ function getFirstImage(content: string | null): string | null {
 
 export async function GET() {
   // First fetch blog details and featured images
-  const { data, error } = await supabase
+  const { data, error } = await getSupabase ()
     .from("blogs")
     .select("id, title, slug, excerpt, tags, featured_image")
     .order("id", { ascending: false })
@@ -30,14 +30,14 @@ export async function GET() {
 
   // Find blogs that do not have a featured image
   const missingImageIds = data
-    .filter((blog) => !blog.featured_image)
-    .map((blog) => blog.id);
+    .filter((blog:any) => !blog.featured_image)
+    .map((blog:any) => blog.id);
 
   let contentMap: Record<number, string | null> = {};
 
   // Fetch article content only for blogs missing featured images
   if (missingImageIds.length > 0) {
-    const { data: contentData, error: contentError } = await supabase
+    const { data: contentData, error: contentError } = await getSupabase ()
       .from("blogs")
       .select("id, content")
       .in("id", missingImageIds);
@@ -50,12 +50,12 @@ export async function GET() {
     }
 
     contentMap = Object.fromEntries(
-      (contentData || []).map((blog) => [blog.id, blog.content])
+      (contentData || []).map((blog:any) => [blog.id, blog.content])
     );
   }
 
   // Use featured_image first, otherwise use the first image in content
-  const blogs = data.map((blog) => ({
+  const blogs = data.map((blog:any) => ({
     ...blog,
     image:
       blog.featured_image ||

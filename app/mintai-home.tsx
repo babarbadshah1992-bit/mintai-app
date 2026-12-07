@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import Image from "next/image";
-import { supabase } from "./lib/supabase";
+import { getSupabase } from "./lib/supabase";
 import { useRouter } from "next/navigation";
 
 type IconName =
@@ -438,7 +438,7 @@ export default function MintAIHome() {
   const [productCount, setProductCount] = useState(0);
   useEffect(() => {
     const fetchProductCount = async () => {
-      const { count, error } = await supabase
+      const { count, error } = await getSupabase ()
         .from("products")
         .select("*", { count: "exact", head: true });
 
@@ -450,7 +450,7 @@ export default function MintAIHome() {
   }, []);
   useEffect(() => {
     const fetchBloodBanks = async () => {
-      const { data } = await supabase
+      const { data } = await getSupabase ()
         .from("blood_banks")
         .select("*")
         .eq("is_active", true)
@@ -462,7 +462,7 @@ export default function MintAIHome() {
 
   useEffect(() => {
     const fetchAmbulances = async () => {
-      const { data } = await supabase
+      const { data } = await getSupabase ()
         .from("ambulances")
         .select("*")
         .eq("is_active", true)
@@ -473,7 +473,7 @@ export default function MintAIHome() {
   }, []);
   useEffect(() => {
     const fetchHospitals = async () => {
-      const { data, error } = await supabase
+      const { data, error } = await getSupabase ()
         .from("hospitals")
         .select("*")
         .eq("is_active", true)
@@ -488,7 +488,7 @@ export default function MintAIHome() {
 
   useEffect(() => {
     async function fetchLabs() {
-      const { data, error } = await supabase
+      const { data, error } = await getSupabase ()
         .from("labs")
         .select("*")
         .eq("is_active", true)
@@ -505,7 +505,7 @@ export default function MintAIHome() {
 
   useEffect(() => {
     async function fetchHomeDoctors() {
-      const { data, error } = await supabase
+      const { data, error } = await getSupabase ()
         .from("doctors")
         .select("id, name, specialty, experience, location, consultation_fee, rating")
         .eq("is_active", true)
@@ -616,13 +616,13 @@ export default function MintAIHome() {
   useEffect(() => {
     // 1. Check initial session
     const checkUser = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await getSupabase().auth.getSession();
       setUser(session?.user || null);
     };
     checkUser();
 
     // 2. Listen for auth changes
-    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: authListener } = getSupabase().auth.onAuthStateChange((_event:any, session:any) => {
       setUser(session?.user || null);
     });
 
@@ -822,7 +822,7 @@ export default function MintAIHome() {
                 {/* Logout Button */}
                 <button
                   onClick={async () => {
-                    await supabase.auth.signOut();
+                    await getSupabase().auth.signOut();
                     window.location.reload();
                   }}
                   className="text-sm font-bold text-red-500 hover:text-red-700 transition"

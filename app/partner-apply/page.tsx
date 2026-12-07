@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "../lib/supabase";
+import { getSupabase } from "../lib/supabase";
 
 export default function PartnerApplyPage() {
   const router = useRouter();
@@ -69,7 +69,7 @@ export default function PartnerApplyPage() {
     }
 
     // Insert into Supabase
-    const { error } = await supabase.from("partners").insert([
+    const { error } = await getSupabase().from("partners").insert([
       {
         business_name: form.business_name,
         partner_type: form.partner_type,

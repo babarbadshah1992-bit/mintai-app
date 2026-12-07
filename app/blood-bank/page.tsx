@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { supabase } from "../lib/supabase";
+import { getSupabase } from "../lib/supabase";
 
 type BloodBank = {
   id: number;
@@ -33,7 +33,7 @@ export default function BloodBankPage() {
   useEffect(() => {
     const fetchBanks = async () => {
       setIsLoading(true);
-      const { data, error } = await supabase
+      const { data, error } = await getSupabase ()
         .from("blood_banks")
         .select("*")
         .eq("is_active", true)

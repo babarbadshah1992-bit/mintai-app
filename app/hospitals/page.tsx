@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import type { FormEvent } from "react";
-import { supabase } from "../lib/supabase";
+import { getSupabase } from "../lib/supabase";
 
 type Hospital = {
   id: number;
@@ -48,7 +48,7 @@ export default function HospitalsPage() {
   useEffect(() => {
     const fetchHospitals = async () => {
       setIsLoading(true);
-      const { data, error } = await supabase
+      const { data, error } = await getSupabase()
         .from("hospitals")
         .select("*")
         .eq("is_active", true)
@@ -108,7 +108,7 @@ export default function HospitalsPage() {
     setIsSubmitting(true);
 
     // Save to Supabase (Assuming you have a doctor_enquiries table or similar)
-    const { error } = await supabase.from("doctor_enquiries").insert([
+    const { error } = await getSupabase().from("doctor_enquiries").insert([
       {
         doctor_name: selectedHospital.name,
         patient_name: patientName.trim(),

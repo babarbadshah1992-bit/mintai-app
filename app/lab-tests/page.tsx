@@ -2,7 +2,7 @@
 
 import { useMemo, useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { supabase } from "../lib/supabase";
+import { getSupabase } from "../lib/supabase";
 
 const categories = [
   "All Tests",
@@ -57,8 +57,8 @@ export default function LabTestsPage() {
       setIsLoading(true);
       
       const [testsRes, labsRes] = await Promise.all([
-        supabase.from("lab_tests").select("*").eq("is_active", true).order("id"),
-        supabase.from("labs").select("*").eq("is_active", true).order("id")
+        getSupabase().from("lab_tests").select("*").eq("is_active", true).order("id"),
+        getSupabase().from("labs").select("*").eq("is_active", true).order("id")
       ]);
 
       if (testsRes.error) console.error("Error loading tests:", testsRes.error);
@@ -124,11 +124,11 @@ export default function LabTestsPage() {
   e.preventDefault();
   
   
-  const { data: { session } } = await supabase.auth.getSession();
+  const { data: { session } } = await getSupabase().auth.getSession();
 
   setIsSubmitting(true);
 
-  const { error } = await supabase.from("lab_bookings").insert([
+  const { error } = await getSupabase().from("lab_bookings").insert([
     {
       test_id: bookingTest.id,
       test_name: bookingTest.name,

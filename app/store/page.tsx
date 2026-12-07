@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
-import { supabase } from "@/app/lib/supabase"; // Apna path check kar lena
+import { getSupabase } from "@/app/lib/supabase"; // Apna path check kar lena
 import Link from "next/link";
 
 export default function StorePage() {
@@ -15,7 +15,7 @@ export default function StorePage() {
 
   useEffect(() => {
     const fetchProducts = async () => {
-      const { data, error } = await supabase
+      const { data, error } = await getSupabase ()
         .from("products")
         .select("*")
         .order("id", { ascending: false });

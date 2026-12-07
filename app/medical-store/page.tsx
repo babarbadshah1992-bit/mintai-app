@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "../lib/supabase";// Path check kar lena
+import { getSupabase } from "../lib/supabase";// Path check kar lena
 import Link from "next/link";
 
 export default function MedicalStorePage() {
@@ -10,7 +10,7 @@ export default function MedicalStorePage() {
 
   useEffect(() => {
     const fetchStores = async () => {
-      const { data, error } = await supabase
+      const { data, error } = await getSupabase ()
         .from("medical_stores")
         .select("*")
         .eq("is_active", true)

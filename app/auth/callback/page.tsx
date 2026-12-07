@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { supabase } from "../../lib/supabase";
+import { getSupabase } from "../../lib/supabase";
 
 export default function AuthCallbackPage() {
   const router = useRouter();
@@ -11,7 +11,7 @@ export default function AuthCallbackPage() {
 
   useEffect(() => {
     const handleAuth = async () => {
-      const { data: { user }, error } = await supabase.auth.getUser();
+      const { data: { user }, error } = await getSupabase().auth.getUser();
       if (error || !user) {
         router.push("/login");
         return;
@@ -19,7 +19,7 @@ export default function AuthCallbackPage() {
 
       if (role === "partner") {
         // Check if partner exists in the database
-        const { data: existingPartner } = await supabase
+        const { data: existingPartner } = await getSupabase ()
           .from("partners")
           .select("*")
           .eq("email", user.email) // Email se check kar rahe hain
@@ -34,9 +34,9 @@ export default function AuthCallbackPage() {
         }
       } else {
         // User logic
-        const { data: existingUser } = await supabase.from("users").select("*").eq("id", user.id).single();
+        const { data: existingUser } = await getSupabase().from("users").select("*").eq("id", user.id).single();
         if (!existingUser) {
-          await supabase.from("users").insert([{ id: user.id, full_name: user.user_metadata?.full_name || "User", phone: "", role: "user" }]);
+          await getSupabase().from("users").insert([{ id: user.id, full_name: user.user_metadata?.full_name || "User", phone: "", role: "user" }]);
         }
         router.push("/");
       }

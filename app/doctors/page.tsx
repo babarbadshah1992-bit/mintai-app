@@ -2,7 +2,7 @@
 "use client";
 
 import { useMemo, useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
+import { getSupabase } from "../lib/supabase";
 
 type Doctor = {
   id: number;
@@ -57,7 +57,7 @@ export default function DoctorsPage() {
       setLoading(true);
       setError("");
 
-      const { data, error } = await supabase
+      const { data, error } = await getSupabase()
         .from("doctors")
         .select(
           "id, name, specialty, experience, location, consultation_fee, rating, image_url, is_active, whatsapp_number"

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "../lib/supabase"; // Apna sahi path daalna
+import { getSupabase } from "../lib/supabase"; // Apna sahi path daalna
 import Link from "next/link";
 
 export default function ProfilePage() {
@@ -16,7 +16,7 @@ export default function ProfilePage() {
 
     useEffect(() => {
     const getUser = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await getSupabase().auth.getSession();
       if (!session) {
         router.push("/login");
         return;
@@ -24,7 +24,7 @@ export default function ProfilePage() {
       setUser(session.user);
       
       // 1. Pehle data fetch karo
-      const { data, error } = await supabase
+      const { data, error } = await getSupabase()
         .from("lab_bookings")
         .select("*")
         .eq("user_id", session.user.id) 
@@ -75,7 +75,7 @@ export default function ProfilePage() {
               
               <div className="mt-6 pt-6 border-t border-gray-100">
                 <button 
-                  onClick={() => supabase.auth.signOut().then(() => router.push("/"))}
+                  onClick={() => getSupabase().auth.signOut().then(() => router.push("/"))}
                   className="w-full rounded-xl bg-red-50 py-3 text-sm font-bold text-red-600 hover:bg-red-100 transition"
                 >
                   Logout

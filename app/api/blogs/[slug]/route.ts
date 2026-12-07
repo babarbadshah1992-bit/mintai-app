@@ -1,6 +1,6 @@
 
 import { NextResponse } from "next/server";
-import { supabase } from "@/app/lib/supabase";
+import { getSupabase } from "@/app/lib/supabase";
 
 export async function GET(
   request: Request,
@@ -9,7 +9,7 @@ export async function GET(
   try {
     const { slug } = await params;
 
-    const { data, error } = await supabase
+    const { data, error } = await getSupabase ()
       .from("blogs")
       .select("*")
       .eq("slug", slug)
