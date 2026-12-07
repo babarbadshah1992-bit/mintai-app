@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
-import { supabase } from "@/app/lib/supabase";
+import { getSupabase } from "@/app/lib/supabase";
 
 
 type Props = {
@@ -11,7 +11,7 @@ export default async function BlogDetailPage({ params }: Props) {
   const { slug } = await params;
   await connection();
 
-  const { data: blog, error } = await supabase
+  const { data: blog, error } = await getSupabase()
     .from("blogs")
     .select("*")
     .eq("slug", slug)
