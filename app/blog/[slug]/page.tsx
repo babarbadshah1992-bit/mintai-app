@@ -1,15 +1,24 @@
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { getSupabase } from "@/app/lib/supabase";
+import { Suspense } from "react";
 
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export default async function BlogDetailPage({ params }: Props) {
-  const { slug } = await params;
+export default function BlogDetailPage({ params }: Props) {
+  return (
+    <Suspense fallback={<div>Loading blog...</div>}>
+      <BlogDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function BlogDetailContent({ params }: Props) {
   await connection();
+  const { slug } = await params;
 
   const { data: blog, error } = await getSupabase()
     .from("blogs")
